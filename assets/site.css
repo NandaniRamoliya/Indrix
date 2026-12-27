@@ -221,7 +221,7 @@ header.site { position: sticky; top: 0; z-index: 60; background: var(--head); ba
 @keyframes pulse-wire { to { transform: translateX(48px); } }
 
 @media (max-width: 860px) {
-  .hero { position: relative; top: 0; min-height: auto; padding: 48px 0 56px; }
+  .hero { min-height: auto; padding: 40px 0 76px; }
 }
 @media (max-width: 680px) {
   .sim-flow { flex-direction: column; align-items: stretch; }
@@ -250,7 +250,6 @@ body.sheet-unpinned .sheet-pin { position: relative !important; top: auto !impor
 footer.site { z-index: 7; margin-top: -28px; background: var(--bg); }
 
 @media (max-width: 900px) {
-  .sheet-pin { position: relative; top: auto !important; }
   .cap-band { padding-top: 64px; }
   .cap-band .marquee { margin-top: 56px; }
   .work-band, .process-band, .purpose-band, .contact-band {
@@ -333,10 +332,18 @@ footer.site { z-index: 7; margin-top: -28px; background: var(--bg); }
 .roi-right .btn { grid-column: 1 / -1; }
 
 @media (max-width: 960px) {
-  .cap-band { padding: 64px 0; }
-  .cap-studio { grid-template-columns: 1fr; }
-  .cap-inspector { position: relative; top: 0; }
+  .cap-band { padding: 64px 0 0; }
+  .cap-studio { grid-template-columns: 1fr; gap: 16px; }
+  .cap-inspector { position: relative; top: 0; padding: 24px 20px; }
   .roi-box { grid-template-columns: 1fr; padding: 24px; }
+}
+@media (max-width: 760px) {
+  .cap-tabs { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .cap-item { padding: 11px 12px; gap: 8px; border-radius: 12px; align-items: center; }
+  .cap-item:hover { transform: none; }
+  .cap-n { font-size: .78rem; padding-top: 0; }
+  .cap-item strong { font-size: .84rem; line-height: 1.28; }
+  .cap-item small { display: none; }
 }
 
 /* ---------- Keyword Marquee ---------- */
@@ -415,8 +422,11 @@ footer.site { z-index: 7; margin-top: -28px; background: var(--bg); }
   border: 1px solid rgba(138, 0, 255, .28); color: var(--muted); font-size: .92rem; margin-bottom: 20px;
 }
 .proc-model-note b { color: var(--pri-text); }
-@media (max-width: 900px) { .proc-models { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .proc-models { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .proc-models { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+@media (max-width: 520px) {
+  .model-btn { padding: 11px 12px; border-radius: 12px; font-size: .86rem; }
+  .model-btn span { font-size: .72rem; }
+}
 
 .process-rail { width: 100%; height: 3px; background: var(--line); border-radius: 999px; margin-bottom: 24px; overflow: hidden; }
 .process-fill { width: 100%; height: 100%; background: linear-gradient(90deg, var(--pri), var(--lilac)); transform-origin: left; transform: scaleX(.15); }
@@ -455,11 +465,23 @@ footer.site { z-index: 7; margin-top: -28px; background: var(--bg); }
 .process-output strong { font-size: .94rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
 
 @media (max-width: 960px) {
-  .steps { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .process-stage { grid-template-columns: 1fr; }
   .process-output { grid-column: 1; grid-row: auto; }
 }
-@media (max-width: 560px) { .process-band { padding: 64px 0; } .steps { grid-template-columns: 1fr; } .process-stage { padding: 20px; } }
+@media (max-width: 760px) {
+  .process-rail { margin-bottom: 14px; }
+  .steps { gap: 8px; }
+  .step-card {
+    padding: 12px 13px; border-radius: 14px; gap: 10px;
+    grid-template-columns: auto 1fr; align-items: center;
+  }
+  .step-card span { width: 30px; height: 30px; font-size: .76rem; border-radius: 8px; }
+  .step-card h3 { font-size: .88rem; line-height: 1.25; }
+  .step-card p { display: none; }
+  .process-stage { margin-top: 14px; padding: 20px; }
+}
+@media (max-width: 560px) { .process-band { padding: 64px 0 84px; } }
 
 /* ---------- About Indrix: Vision, Mission & Words from Our Founder ---------- */
 .purpose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
@@ -664,7 +686,7 @@ footer.site { position: relative; z-index: 7; padding: 72px 0 36px; background: 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet-pin { position: relative; top: auto !important; }
+  .hero, .sheet-pin { position: relative; top: auto !important; }
   .preloader { display: none !important; }
   .marquee-track { animation: none; }
   .sim-wire span { animation: none; }

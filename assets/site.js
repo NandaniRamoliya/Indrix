@@ -710,18 +710,17 @@
     }
   }
 
-  // ---------- Stacked Curtain Sticky Positions (matches Hero -> Capabilities feel on every section) ----------
-  var stickySheets = Array.prototype.slice.call(document.querySelectorAll(".sheet-pin"));
+  // ---------- Stacked Curtain Sticky Positions (desktop & phone: pins each section at bottom before next sheet rises) ----------
+  var stickySheets = Array.prototype.slice.call(document.querySelectorAll(".hero, .sheet-pin"));
   var allSheets = Array.prototype.slice.call(document.querySelectorAll("main > .sheet"));
 
   function updateSheetStack() {
     if (!allSheets.length) return;
-    var desktop = window.innerWidth > 900 && !reduced;
     document.body.classList.add("sheet-unpinned");
     allSheets.forEach(function (sec) {
       sec.dataset.flowTop = String(sec.offsetTop);
     });
-    if (desktop) {
+    if (!reduced) {
       var vh = window.innerHeight;
       stickySheets.forEach(function (sec) {
         var h = sec.offsetHeight;
